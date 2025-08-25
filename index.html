@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zehra - 100 Dilde Sevgi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #2d5a2d, #4a7c59, #6faa6f, #8fbc8f);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            color: white;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 20px;
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+            background: linear-gradient(45deg, #ffffff, #e8f5e8, #c8e6c9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .heart {
+            font-size: 4rem;
+            color: #ff69b4;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .language-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .language-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .language-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #e8f5e8;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .love-message {
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            line-height: 1.4;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 192, 203, 0.7);
+            font-size: 2rem;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .special-message {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin: 40px 0;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .special-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .romantic-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            .languages-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .language-card {
+                padding: 15px;
+            }
+        }
+
+        .zehra-name {
+            color: #ffeb3b;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="heartsContainer"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="main-title">💚 <span class="zehra-name">ZEHRA</span> 💚</h1>
+            <p class="subtitle">100 Dilde Sonsuz Sevgi</p>
+            <div class="heart">💖</div>
+        </div>
+
+        <div class="special-message">
+            <div class="special-text">Sevgili Zehra'ma,</div>
+            <div class="romantic-text">
+                Tüm dünyaya haykırmak istiyorum ki seni çok seviyorum! 
+                İşte 100 farklı dilde, kalbimdeki bu büyük aşkın ifadesi... 
+                Her dil, her kelime seninle geçirdiğimiz güzel anıları ve 
+                gelecekte birlikte yaşayacağımız hayalleri temsil ediyor. 💕
+            </div>
+        </div>
+
+        <div class="languages-grid">
+            <div class="language-card">
+                <div class="language-name">Türkçe</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> seni seviyorum</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">İngilizce</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> I love you</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Fransızca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> je t'aime</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Almanca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ich liebe dich</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">İspanyolca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> te quiero</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">İtalyanca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ti amo</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Portekizce</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> eu te amo</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Hollandaca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ik hou van jou</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Danca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> jeg elsker dig</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">İsveççe</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> jag älskar dig</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Norveççe</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> jeg elsker deg</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Fince</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> rakastan sinua</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">İzlandaca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ég elska þig</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Lehçe</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> kocham cię</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Çekçe</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> miluji tě</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Slovakça</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ľúbim ťa</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Macarca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> szeretlek</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Romence</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> te iubesc</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Bulgarca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> обичам те</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Sırpça</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> волим те</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Hırvatça</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> volim te</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Boşnakça</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> volim te</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Slovence</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ljubim te</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Yunanca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> σ' αγαπώ</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Rusça</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> я тебя люблю</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Ukraynaca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> я тебе кохаю</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Belarusça</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> я цябе кахаю</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Litvanca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> aš tave myliu</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Letonca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> es tevi mīlu</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Estonca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ma armastan sind</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Arnavutça</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> të dua</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Makedonca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> те сакам</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Maltaca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> inħobbok</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">İrlandaca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> tá grá agam duit</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">İskoç Galcesi</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> tha gaol agam ort</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Galce</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> rydw i'n dy garu di</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Latince</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> te amo</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Arapça</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> أحبك</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">İbranice</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> אני אוהב אותך</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Farsça</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> دوستت دارم</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Peştuca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> زه تا سره مینه لرم</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Urduca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> میں تم سے پیار کرتا ہوں</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Hintçe</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> मैं तुमसे प्यार करता हूँ</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Bengalce</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> আমি তোমাকে ভালবাসি</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Pencapça</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> میں تੈਨੂੰ پيار کردا هان</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Sindhi</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> مان توسان پريم ڪيان ٿو</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Tamilce</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> நான் உன்னை காதலிக்கிறேன்</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Telugu</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> నేను నిన్ను ప్రేమిస్తున్నాను</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Malayalam</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Kannada</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Marathi</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> मी तुझ्यावर प्रेम करतो</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Gujarati</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> હું તને પ્રેમ કરું છું</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Nepali</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> म तिमीलाई माया गर्छु</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Sinhala</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> මම ඔබට ආදරෙයි</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Tibetçe</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ང་ཁྱེད་ལ་དགའ་བཏང་ཡོད།</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Moğolca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> би чамд хайртай</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Çince (Mandarin)</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> 我爱你</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Çince (Kantonca)</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> 我愛你</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Japonca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> 愛してる</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Korece</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> 사랑해</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Vietnamca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> anh yêu em</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Tayca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ฉันรักเธอ</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Lao dili</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ຂ້ອຍຮັກເຈົ້າ</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Kmerce</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ខ្ញុំស្រលាញ់អ្នក</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Birmanca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> မင်္ဂလာပါ ချစ်တယ်</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Malayca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> saya cinta padamu</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Endonezce</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> aku cinta kamu</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Tagalog (Filipince)</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> mahal kita</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Cebuano</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> gihigugma tika</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Havai Dili</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> aloha wau ia ʻoe</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Svahili</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> nakupenda</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Zulu</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ngiyakuthanda</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Xhosa</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ndiyakuthanda</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Afrikaanca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ek het jou lief</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Yoruba</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> mo nifẹ rẹ</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Hausa</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ina son ki</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">İgbo</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> a hụrụ m gị n'anya</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Amharca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> እወድሻለሁ</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Somali</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> waan ku jeclahay</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Shona</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ndinokuda</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Sesotho</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> kea u rata</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Tswana</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ke a go rata</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Malagasy</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> tiako ianao</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Maori</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> aroha ahau ki a koe</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Samoa dili</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> oute alofa ia te oe</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Tonga dili</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> ou te ofa atu kiate koe</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Fiji dili</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> au domoni iko</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Papua Tok Pisin</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> mi laikim yu</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Esperanto</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> mi amas vin</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Interlingua</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> io ama te</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Bask dili</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> maite zaitut</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Katalanca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> t'estimo</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Oksitanca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> t'aimi</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Bretonca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> me az kar</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Çuvaşça</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> эпӗ тĕнчĕр ятӑн</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Tatarca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> мин сине яратам</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Azerbaycanca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> mən səni sevirəm</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Türkmence</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> men seni söýýän</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Özbekçe</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> men seni sevaman</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Kazakça</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> мен сені сүйемін</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Kırgızca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> мен сени жакшы көрөм</div>
+            </div>
+            <div class="language-card">
+                <div class="language-name">Uygurca</div>
+                <div class="love-message"><span class="zehra-name">Zehra</span> مەن سىزنى ياخشى كۆرىمەن</div>
+            </div>
+        </div>
+
+        <div class="special-message" style="margin-top: 60px;">
+            <div class="special-text">💖 Sonsuza Kadar Sevginle 💖</div>
+            <div class="romantic-text">
+                Bu 100 dil, kalbimdeki sevginin ne kadar büyük olduğunu anlatmaya yetmez. 
+                Sen benim hayatımın anlamı, geleceğimin parlak ışığısın. 
+                Her gün seni daha çok seviyorum, <span class="zehra-name">Zehra</span>'m! 
+                💚💫
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Uçan kalpler animasyonu
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            
+            const heartsContainer = document.getElementById('heartsContainer');
+            heartsContainer.appendChild(heart);
+            
+            // Kalbi animasyon tamamlandığında kaldır
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, 7000);
+        }
+
+        // Her 2 saniyede bir yeni kalp oluştur
+        setInterval(createFloatingHeart, 2000);
+        
+        // Sayfa yüklendiğinde birkaç kalp oluştur
+        for (let i = 0; i < 3; i++) {
+            setTimeout(createFloatingHeart, i * 500);
+        }
+
+        // Kartlara tıklama efekti
+        document.querySelectorAll('.language-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+
+        // Fare hareketi ile paralaks efekt
+        document.addEventListener('mousemove', (e) => {
+            const hearts = document.querySelectorAll('.floating-heart');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            hearts.forEach((heart, index) => {
+                const speed = (index % 3 + 1) * 0.5;
+                const x = (mouseX - 0.5) * speed;
+                const y = (mouseY - 0.5) * speed;
+                heart.style.transform += ` translate(${x}px, ${y}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
